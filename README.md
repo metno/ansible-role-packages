@@ -6,6 +6,7 @@ This role handles installed packages, repositories and pinning.
 Version
 -------
 
+* `5.0.2` --- Added support for ansible 2.22
 * `5.0.1` --- Fix state on new deb822 repository task
 * `5.0.0` --- Added support for ubuntu 26.04, removed support for ubuntu 20.04
 * `4.1.1` --- Updated molecule test setup
@@ -119,7 +120,7 @@ Example Playbook
                enabled: true
            packages_ubuntu_pin:
              - package: kubectl
-               pin: 'release n={{ ansible_distribution_release }}'
+               pin: "release n={{ ansible_facts['distribution_release'] }}"
                priority: 10
            packages_ubuntu_hold:
              - emacs

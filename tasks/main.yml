@@ -1,19 +1,19 @@
 # vim: ai et ts=2 st=2 sw=2 :
 ---
 - name: Check if we are running supported os
-  assert:
+  ansible.builtin.assert:
     fail_msg: "{{ role_name }} only supports ubuntu versions 22, 24, 26, centos versions 7, centos strem versions 8, rhel versions 8, 9!"
-    success_msg: "{{ role_name }} supports {{ ansible_distribution }} version {{ ansible_distribution_version }}"
+    success_msg: "{{ role_name }} supports {{ ansible_facts['distribution'] }} version {{ ansible_facts['distribution_version'] }}"
     quiet: "{{ not ansible_check_mode }}"
     that:
-      ( ansible_distribution|lower == "ubuntu" and ansible_distribution_version|int in [ 22, 24, 26] )
-      or ( ansible_distribution|lower == "centos" and ansible_distribution_major_version|int in [7, 8] )
-      or ( ansible_os_family == "RedHat" and ansible_distribution_major_version|int in [8, 9, 10] )
+      ( ansible_facts['distribution'] | lower == "ubuntu" and ansible_facts['distribution_version']|int in [ 22, 24, 26] )
+      or ( ansible_facts['distribution'] | lower == "centos" and ansible_facts['distribution_major_version']|int in [7, 8] )
+      or ( ansible_facts['os_family'] == "RedHat" and ansible_facts['distribution_major_version'] |int in [8, 9, 10] )
 
 # Configure repos before installing packages
 
 - name: Include os specific config
-  ansible.builtin.include_tasks: '{{ ansible_os_family | lower }}.yml'
+  ansible.builtin.include_tasks: "{{ ansible_facts['os_family'] | lower }}.yml"
 
 - name: Install packages on both systems
   ansible.builtin.package:

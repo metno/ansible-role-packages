@@ -2,7 +2,7 @@
 ---
 - name: Is dnf or not
   ansible.builtin.set_fact:
-    is_dnf: '{{ ansible_distribution_major_version | int > 7 }}'
+    is_dnf: "{{ ansible_facts['distribution_major_version'] | int > 7 }}"
 
 # add repos
 
@@ -39,7 +39,7 @@
 # install packges
 
 - name: Install yum packages
-  ansible.builtin.yum:
+  ansible.builtin.yum: # noqa: fqcn[action-core]
     name: '{{ packages_centos_install }}'
   when: not is_dnf
 
@@ -104,4 +104,4 @@
     job: |
       needs-restarting -r &> /dev/null || shutdown -r 1
     state: '{{ "present" if packages_automatic_reboot else "absent" }}'
-  when: ansible_distribution_major_version | int > 6
+  when: ansible_facts['distribution_major_version'] | int > 6
