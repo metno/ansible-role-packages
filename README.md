@@ -119,7 +119,7 @@ Example Playbook
                enabled: true
            packages_ubuntu_pin:
              - package: kubectl
-               pin: 'release n={{ ansible_distribution_release }}'
+               pin: "release n={{ ansible_facts['distribution_release'] }}"
                priority: 10
            packages_ubuntu_hold:
              - emacs

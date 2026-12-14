@@ -11,7 +11,7 @@
     name: python3-apt
     cache_valid_time: 3600
   check_mode: false
-  when: ansible_distribution_version | int > 16
+  when: ansible_facts['distribution_version'] | int > 16
 
 # add repos
 
@@ -21,7 +21,7 @@
     id: '{{ item.key_id | default(omit) }}'
     keyring: /etc/apt/trusted.gpg.d/ansible-managed.gpg
   loop: '{{ repo_with_key_url }}'
-  when: ansible_distribution_version | int in [20,22,24]
+  when: ansible_facts['distribution_version'] | int in [20,22,24]
 
 - name: Add repositories
   ansible.builtin.apt_repository:
@@ -30,20 +30,20 @@
     state: '{{ "present" if item.enabled | bool else "absent" }}'
     update_cache: true
   loop: '{{ packages_ubuntu_repositories }}'
-  when: ansible_distribution_version | int in [20,22,24]
+  when: ansible_facts['distribution_version'] | int in [20,22,24]
 
 - name: Add deb822 repositories
   ansible.builtin.deb822_repository:
     name: '{{ item.name | default(item.uri) }}'
     types: deb
     uris: '{{ item.uri | default(omit) }}'
-    suites: '{{ ansible_distribution_release }}'
+    suites: "{{ ansible_facts['distribution_release'] }}"
     components: "{{ item.components | default('main') }}"
     signed_by: '{{ item.key_url }}'
     state: '{{ "present" if item.enabled | bool else "absent" }}'
     enabled: '{{ item.enabled }}'
   loop: '{{ packages_ubuntu_repositories }}'
-  when: ansible_distribution_version | int >= 26
+  when: ansible_facts['distribution_version'] | int >= 26
   register: deb822
 
 - name: Update repositories cache

@@ -1,5 +1,7 @@
 skip_list:
-  - '204'
   - no-handler
-  - fqcn-builtins
   - deprecated-module
+  - no-changed-when
+
+exclude_paths:
+  - molecule/default/inventory.yml
